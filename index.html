@@ -7,23 +7,29 @@
 <meta name="theme-color" content="#01666b">
 <title>Venta diaria NOVA</title>
 <style>
-  :root{--bg:#f4f6f8;--card:#fff;--ink:#1f2933;--muted:#6b7785;--line:#e3e8ee;--accent:#01666b;--accent-2:#e6f2f2;--warn:#b42318;--err-bg:#fde8e7}
-  @media (prefers-color-scheme:dark){:root{--bg:#111518;--card:#1b2126;--ink:#e8edf1;--muted:#97a3ae;--line:#2b333a;--accent:#4fb3b8;--accent-2:#1f3133;--warn:#f97066;--err-bg:#3a1d1b}}
+  :root{--bg:#f4f6f8;--card:#fff;--ink:#1f2933;--muted:#6b7785;--line:#e3e8ee;--accent:#01666b;--accent-2:#e6f2f2;--bar:#7cc4c7;--bar2:#f2b35b;--warn:#b42318;--err-bg:#fde8e7}
+  @media (prefers-color-scheme:dark){:root{--bg:#111518;--card:#1b2126;--ink:#e8edf1;--muted:#97a3ae;--line:#2b333a;--accent:#4fb3b8;--accent-2:#1f3133;--bar:#2f7f83;--bar2:#a8782f;--warn:#f97066;--err-bg:#3a1d1b}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  header{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:14px 16px 12px}
-  header h1{margin:0;font-size:19px}
+  header{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:12px 16px 10px}
+  header h1{margin:0;font-size:18px}
   header .sub{font-size:12px;opacity:.85;margin-top:2px}
-  .bar{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .bar{display:flex;gap:8px;align-items:center;margin-top:8px}
   .seg{display:flex;background:rgba(255,255,255,.18);border-radius:10px;padding:3px;flex:1}
   .seg button{flex:1;border:0;background:transparent;color:#fff;font-weight:600;padding:8px 0;border-radius:8px;font-size:14px}
   .seg button.on{background:#fff;color:var(--accent)}
-  .btn{border:0;background:#fff;color:var(--accent);font-weight:700;border-radius:10px;padding:9px 12px;font-size:14px}
+  .btn{border:0;background:#fff;color:var(--accent);font-weight:700;border-radius:10px;padding:9px 12px;font-size:14px;white-space:nowrap}
   .btn:disabled{opacity:.6}
+  .filtro{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .filtro select,.filtro input{flex:1;min-width:0;border:0;border-radius:10px;padding:8px 10px;font-size:14px;background:#fff;color:#1f2933}
+  .filtro .rango{display:flex;gap:6px;flex:1 1 100%}
+  .filtro .rango label{flex:1;font-size:11px;opacity:.9}
+  .filtro .rango input{width:100%;margin-top:2px}
   main{padding:12px 16px 32px;max-width:720px;margin:0 auto}
   .total{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
   .total .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .total .big{font-size:28px;font-weight:800;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+  .total .big{font-size:28px;font-weight:800;margin:2px 0 2px;font-variant-numeric:tabular-nums}
+  .total .usd{color:var(--muted);font-size:13px;margin-bottom:8px}
   .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .kpi{background:var(--accent-2);border-radius:10px;padding:8px 10px}
   .kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
@@ -41,22 +47,53 @@
   th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase}
   tr:last-child td{border-bottom:0}
   tfoot td{font-weight:800}
+  .top{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+  .top .it{padding:8px 0;border-bottom:1px solid var(--line)}
+  .top .it:last-child{border-bottom:0}
+  .top .l1{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+  .top .l1 .n{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .top .l1 .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .top .l2{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:2px}
+  .track{height:6px;background:var(--accent-2);border-radius:4px;margin-top:4px;overflow:hidden}
+  .fill{height:100%;background:var(--bar);border-radius:4px}
+  .fill.u{background:var(--bar2)}
+  .pos{display:inline-block;min-width:20px;color:var(--muted);font-weight:700}
+  .busca{display:flex;gap:8px;margin-bottom:8px}
+  .busca input,.busca select{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--card);color:var(--ink)}
+  td.np{text-align:left;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  td.np small{display:block;color:var(--muted);font-size:11px}
   .meta{color:var(--muted);font-size:12px;margin-top:14px;text-align:center}
   .err{background:var(--err-bg);color:var(--warn);border-radius:10px;padding:12px;margin-bottom:12px}
   .pin{max-width:320px;margin:60px auto;text-align:center}
   .pin input{font-size:22px;text-align:center;letter-spacing:.3em;padding:10px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
   .pin .btn{background:var(--accent);color:#fff;width:100%;margin-top:10px;padding:12px}
-  .hide{display:none}
+  .hide{display:none!important}
   .loading{opacity:.5;transition:opacity .2s}
+  .mas{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-weight:700;border-radius:10px;padding:10px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Venta diaria — Grupo NOVA</h1>
+  <h1>Ventas — Grupo NOVA</h1>
   <div class="sub" id="sub">Montos en Bs con IVA</div>
-  <div class="bar" id="bar">
-    <div class="seg"><button id="bHoy" class="on" onclick="setVista('hoy')">Hoy</button><button id="bMes" onclick="setVista('mes')">Mes</button></div>
+  <div class="filtro" id="filtro">
+    <select id="preset" onchange="cambiarPreset()">
+      <option value="hoy">Hoy</option>
+      <option value="ayer">Ayer</option>
+      <option value="7d">Últimos 7 días</option>
+      <option value="mes">Este mes</option>
+      <option value="mesant">Mes anterior</option>
+      <option value="todo">Todo el historial</option>
+      <option value="rango">Desde – hasta…</option>
+    </select>
     <button class="btn" id="bAct" onclick="cargar(true)">↻ Actualizar</button>
+    <div class="rango hide" id="rangoBox">
+      <label>Desde<input type="date" id="fDesde" onchange="aplicarRango()"></label>
+      <label>Hasta<input type="date" id="fHasta" onchange="aplicarRango()"></label>
+    </div>
+  </div>
+  <div class="bar" id="bar">
+    <div class="seg"><button id="tVen" class="on" onclick="setTab('ven')">Ventas</button><button id="tPro" onclick="setTab('pro')">Productos</button></div>
   </div>
 </header>
 
@@ -68,125 +105,272 @@
 
 <main id="app">
   <div id="err" class="err hide"></div>
-  <div class="total">
-    <div class="lbl" id="totLbl">Total hoy</div>
-    <div class="big" id="totVenta">—</div>
-    <div class="kpis">
-      <div class="kpi"><b id="totCli">—</b><span>Clientes (transacciones)</span></div>
-      <div class="kpi"><b id="totTic">—</b><span>Ticket promedio (Bs)</span></div>
+
+  <section id="secVen">
+    <div class="total">
+      <div class="lbl" id="totLbl">Total</div>
+      <div class="big" id="totVenta">—</div>
+      <div class="usd" id="totUsd"></div>
+      <div class="kpis">
+        <div class="kpi"><b id="totCli">—</b><span>Clientes (transacciones)</span></div>
+        <div class="kpi"><b id="totTic">—</b><span>Ticket promedio (Bs)</span></div>
+      </div>
     </div>
-  </div>
-  <h2>Por tienda</h2>
-  <div id="tiendas"></div>
-  <h2>Por caja</h2>
-  <div id="cajas"></div>
-  <div id="diasBox" class="hide">
-    <h2>Por día del mes</h2>
-    <div id="dias"></div>
-  </div>
+    <h2>Por tienda</h2>
+    <div id="tiendas"></div>
+    <h2>Por caja</h2>
+    <div id="cajas"></div>
+    <div id="diasBox" class="hide">
+      <h2>Por día</h2>
+      <div id="dias"></div>
+    </div>
+  </section>
+
+  <section id="secPro" class="hide">
+    <div class="total">
+      <div class="lbl" id="proLbl">Productos</div>
+      <div class="big" id="proVenta">—</div>
+      <div class="usd" id="proUsd"></div>
+      <div class="kpis">
+        <div class="kpi"><b id="proUni">—</b><span>Unidades vendidas</span></div>
+        <div class="kpi"><b id="proCnt">—</b><span>Productos distintos</span></div>
+      </div>
+    </div>
+    <h2>Top 10 en dinero (Bs con IVA)</h2>
+    <div class="top" id="topBs"></div>
+    <h2>Top 10 en unidades (sin pesables)</h2>
+    <div class="top" id="topUn"></div>
+    <h2>Todos los productos</h2>
+    <div class="busca">
+      <input id="q" type="search" placeholder="Buscar producto o código" oninput="limite=50;pintarTabla()">
+      <select id="orden" onchange="limite=50;pintarTabla()"><option value="venta">Ordenar por Bs</option><option value="unidades">Ordenar por unidades</option></select>
+    </div>
+    <div id="tabla"></div>
+  </section>
+
   <div class="meta" id="meta"></div>
 </main>
 
 <script>
   var API_URL = 'https://script.google.com/macros/s/AKfycbwWFqQwKDOmy-Lcqz89qnmaM0ySg4ZQsCUFkobE24hBYh1NjlwMCdPRbQpTp6nmnieebA/exec';
-  var datos = null, vista = 'hoy', pin = '', timer = null;
+  var HIST = '2026-10-23';
+  var datos = null, tab = 'ven', pin = '', timer = null, limite = 50, pedido = 0;
   var nf2 = new Intl.NumberFormat('es-VE', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   var nf0 = new Intl.NumberFormat('es-VE', {maximumFractionDigits: 0});
+  var nf3 = new Intl.NumberFormat('es-VE', {maximumFractionDigits: 3});
   function bs(n){ return nf2.format(n || 0); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function fechaCorta(iso){ var p = iso.split('-'); return p[2] + '/' + p[1]; }
+  function fechaLarga(iso){ var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function ss(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
-  function setVista(v){
-    vista = v;
-    document.getElementById('bHoy').className = v === 'hoy' ? 'on' : '';
-    document.getElementById('bMes').className = v === 'mes' ? 'on' : '';
-    pintar();
+  /* ---- Período ---- */
+  function hoyCaracas(){
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date());
+      var o = {}; parts.forEach(function(p){ o[p.type] = p.value; });
+      if (o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) {}
+    var d = new Date(Date.now() - 4 * 3600000); return d.toISOString().substring(0,10);  // Caracas es UTC-4 todo el año
+  }
+  function sumar(iso, n){ var p = iso.split('-'); var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]) + n*86400000); return d.toISOString().substring(0,10); }
+  function rangoDe(preset){
+    var h = hoyCaracas(), ini = h.substring(0,8) + '01';
+    switch (preset) {
+      case 'ayer': return {desde: sumar(h,-1), hasta: sumar(h,-1)};
+      case '7d': return {desde: sumar(h,-6), hasta: h};
+      case 'mes': return {desde: ini, hasta: h};
+      case 'mesant': var fin = sumar(ini,-1); return {desde: fin.substring(0,8) + '01', hasta: fin};
+      case 'todo': return {desde: HIST, hasta: h};
+      case 'rango':
+        var d = document.getElementById('fDesde').value, a = document.getElementById('fHasta').value;
+        return {desde: d || h, hasta: a || d || h};
+      default: return {desde: h, hasta: h};
+    }
+  }
+  function cambiarPreset(){
+    var p = document.getElementById('preset').value;
+    ss('nova_preset', p);
+    var rb = document.getElementById('rangoBox');
+    if (p === 'rango') {
+      rb.classList.remove('hide');
+      var h = hoyCaracas();
+      ['fDesde','fHasta'].forEach(function(id){ var el = document.getElementById(id); el.min = HIST; el.max = h; });
+      if (!document.getElementById('fDesde').value) document.getElementById('fDesde').value = h.substring(0,8) + '01';
+      if (!document.getElementById('fHasta').value) document.getElementById('fHasta').value = h;
+    } else rb.classList.add('hide');
+    cargar(false);
+  }
+  function aplicarRango(){
+    ss('nova_desde', document.getElementById('fDesde').value);
+    ss('nova_hasta', document.getElementById('fHasta').value);
+    cargar(false);
+  }
+  function setTab(t){
+    tab = t;
+    document.getElementById('tVen').className = t === 'ven' ? 'on' : '';
+    document.getElementById('tPro').className = t === 'pro' ? 'on' : '';
+    document.getElementById('secVen').classList.toggle('hide', t !== 'ven');
+    document.getElementById('secPro').classList.toggle('hide', t !== 'pro');
+    ss('nova_tab', t);
   }
 
+  /* ---- Datos ---- */
   function cargar(force){
     var b = document.getElementById('bAct');
-    b.disabled = true; b.textContent = 'Actualizando…';
+    b.disabled = true; b.textContent = 'Cargando…';
     document.getElementById('app').classList.add('loading');
+    var r; try { r = rangoDe(document.getElementById('preset').value); } catch (e) { fin(); mostrarError('Fecha inválida.'); return; }
+    var mio = ++pedido;
     fetch(API_URL, {
       method: 'POST',
       credentials: 'omit',
       headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({pin: pin, force: !!force})
+      body: JSON.stringify({pin: pin, force: !!force, desde: r.desde, hasta: r.hasta})
     })
-      .then(function(resp){ if (!resp.ok) throw new Error('HTTP ' + resp.status); return resp.json(); })
-      .then(function(r){ fin(); recibir(r); })
-      .catch(function(e){ fin(); mostrarError('No se pudo conectar: ' + (e && e.message ? e.message : e)); });
+      .then(function(resp){ if (!resp.ok) throw new Error('HTTP ' + resp.status); return resp.text(); })
+      .then(function(t){ try { return JSON.parse(t); } catch (e) { throw new Error('el servidor no está disponible, intenta en un momento'); } })
+      .then(function(res){ if (mio !== pedido) return; fin(); recibir(res); })
+      .catch(function(e){ if (mio !== pedido) return; fin(); mostrarError('No se pudo conectar: ' + (e && e.message ? e.message : e)); });
   }
   function fin(){
     var b = document.getElementById('bAct');
     b.disabled = false; b.textContent = '↻ Actualizar';
     document.getElementById('app').classList.remove('loading');
   }
-
   function recibir(r){
     if (r && r.error === 'PIN') {
       pin = ''; try { sessionStorage.removeItem('nova_pin'); } catch (e) {}
       document.getElementById('pinMsg').textContent = r.mensaje;
       document.getElementById('pin').value = '';
       document.getElementById('pinBox').classList.remove('hide');
-      document.getElementById('app').classList.add('hide');
-      document.getElementById('bar').classList.add('hide');
+      ['app','bar','filtro'].forEach(function(id){ document.getElementById(id).classList.add('hide'); });
       return;
     }
-    document.getElementById('bar').classList.remove('hide');
+    ['bar','filtro'].forEach(function(id){ document.getElementById(id).classList.remove('hide'); });
     if (r && r.error) { mostrarError(r.mensaje); return; }
+    if (!r || !r.ventas) { mostrarError('La respuesta no tiene el formato esperado. Puede que el script no esté actualizado a la versión nueva.'); return; }
     document.getElementById('err').classList.add('hide');
-    datos = r; pintar();
+    datos = r; limite = 50; pintar();
   }
-  function mostrarError(m){
-    var e = document.getElementById('err'); e.textContent = m; e.classList.remove('hide');
-  }
+  function mostrarError(m){ var e = document.getElementById('err'); e.textContent = m; e.classList.remove('hide'); }
   function guardarPin(){
     pin = document.getElementById('pin').value;
-    try { sessionStorage.setItem('nova_pin', pin); } catch (e) {}
+    ss('nova_pin', pin);
     document.getElementById('pinBox').classList.add('hide');
     document.getElementById('app').classList.remove('hide');
     cargar(false);
   }
 
+  /* ---- Pintar ---- */
+  function usdDe(v){ return datos.tasa && datos.tasa.bsPorUsd ? '≈ USD ' + nf2.format(v / datos.tasa.bsPorUsd) + ' · tasa BCV ' + nf2.format(datos.tasa.bsPorUsd) + ' (' + fechaLarga(datos.tasa.fecha) + ')' : ''; }
+  function nombrePeriodo(){
+    var p = datos.periodo;
+    return p.desde === p.hasta ? fechaLarga(p.desde) : fechaLarga(p.desde) + ' al ' + fechaLarga(p.hasta);
+  }
+  function cant(x){ return x.pesable ? nf3.format(x.unidades) + ' ' + (x.uom || '') : nf3.format(x.unidades); }
+  function sinAcento(t){ return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
   function pintar(){
     if (!datos) return;
-    var b = datos[vista];
-    document.getElementById('totLbl').textContent = vista === 'hoy' ? 'Total hoy' : 'Total del mes';
-    document.getElementById('totVenta').textContent = 'Bs ' + bs(b.total.venta);
-    document.getElementById('totCli').textContent = nf0.format(b.total.clientes);
-    document.getElementById('totTic').textContent = bs(b.total.ticket);
+    var v = datos.ventas, per = nombrePeriodo();
+    document.getElementById('sub').textContent = 'Montos en Bs con IVA · ' + per;
+    document.getElementById('totLbl').textContent = 'Total ' + per;
+    document.getElementById('totVenta').textContent = 'Bs ' + bs(v.total.venta);
+    document.getElementById('totUsd').textContent = usdDe(v.total.venta);
+    document.getElementById('totCli').textContent = nf0.format(v.total.clientes);
+    document.getElementById('totTic').textContent = bs(v.total.ticket);
 
-    document.getElementById('tiendas').innerHTML = b.tiendas.map(function(t){
+    document.getElementById('tiendas').innerHTML = v.tiendas.map(function(t){
       return '<div class="card' + (t.clientes ? '' : ' zero') + '"><div class="t">' + esc(t.tienda) + '</div>' +
         '<div class="row3"><div><small>Clientes</small>' + nf0.format(t.clientes) + '</div>' +
         '<div><small>Venta con IVA (Bs)</small>' + bs(t.venta) + '</div>' +
         '<div><small>Ticket prom. (Bs)</small>' + bs(t.ticket) + '</div></div></div>';
     }).join('');
 
-    document.getElementById('cajas').innerHTML = b.cajas.length ?
+    document.getElementById('cajas').innerHTML = v.cajas.length ?
       '<table><thead><tr><th>Caja</th><th>Clientes</th><th>Venta Bs</th><th>Ticket</th></tr></thead><tbody>' +
-      b.cajas.map(function(c){ return '<tr><td>' + esc(c.caja) + '</td><td>' + nf0.format(c.clientes) + '</td><td>' + bs(c.venta) + '</td><td>' + bs(c.ticket) + '</td></tr>'; }).join('') +
+      v.cajas.map(function(c){ return '<tr><td>' + esc(c.caja) + '</td><td>' + nf0.format(c.clientes) + '</td><td>' + bs(c.venta) + '</td><td>' + bs(c.ticket) + '</td></tr>'; }).join('') +
       '</tbody></table>' : '<div class="card zero">Sin ventas en el período.</div>';
 
     var db = document.getElementById('diasBox');
-    if (vista === 'mes' && datos.porDia.length) {
+    if (v.porDia.length > 1) {
       db.classList.remove('hide');
       document.getElementById('dias').innerHTML =
         '<table><thead><tr><th>Día</th><th>Clientes</th><th>Venta Bs</th><th>Ticket</th></tr></thead><tbody>' +
-        datos.porDia.slice().reverse().map(function(d){ return '<tr><td>' + fechaCorta(d.dia) + '</td><td>' + nf0.format(d.clientes) + '</td><td>' + bs(d.venta) + '</td><td>' + bs(d.ticket) + '</td></tr>'; }).join('') +
-        '</tbody><tfoot><tr><td>Total</td><td>' + nf0.format(datos.mes.total.clientes) + '</td><td>' + bs(datos.mes.total.venta) + '</td><td>' + bs(datos.mes.total.ticket) + '</td></tr></tfoot></table>';
-    } else { db.classList.add('hide'); }
+        v.porDia.slice().reverse().map(function(d){ return '<tr><td>' + fechaCorta(d.dia) + '</td><td>' + nf0.format(d.clientes) + '</td><td>' + bs(d.venta) + '</td><td>' + bs(d.ticket) + '</td></tr>'; }).join('') +
+        '</tbody><tfoot><tr><td>Total</td><td>' + nf0.format(v.total.clientes) + '</td><td>' + bs(v.total.venta) + '</td><td>' + bs(v.total.ticket) + '</td></tr></tfoot></table>';
+    } else db.classList.add('hide');
 
-    var usd = datos.tasa && datos.tasa.bsPorUsd ? ' · ≈ USD ' + nf2.format(b.total.venta / datos.tasa.bsPorUsd) + ' (BCV ' + nf2.format(datos.tasa.bsPorUsd) + ')' : '';
-    document.getElementById('sub').textContent = 'Montos en Bs con IVA' + usd;
-    document.getElementById('meta').textContent = 'Actualizado: ' + datos.actualizado + ' · Clientes = transacciones de venta · Ticket promedio = Venta ÷ Clientes';
+    pintarProductos();
+    document.getElementById('meta').textContent = 'Actualizado: ' + datos.actualizado + ' · Historial desde ' + fechaLarga(datos.historialDesde) +
+      ' · Clientes = transacciones de venta · Ticket = Venta ÷ Clientes · Productos: venta con IVA, neta de devoluciones';
   }
 
-  try { pin = sessionStorage.getItem('nova_pin') || ''; } catch (e) {}
+  function pintarProductos(){
+    var P = datos.productos || [];
+    var tv = 0, tu = 0;
+    P.forEach(function(x){ tv += x.venta; if (!x.pesable) tu += x.unidades; });
+    document.getElementById('proLbl').textContent = 'Productos ' + nombrePeriodo();
+    document.getElementById('proVenta').textContent = 'Bs ' + bs(tv);
+    document.getElementById('proUsd').textContent = usdDe(tv);
+    document.getElementById('proUni').textContent = nf0.format(tu);
+    document.getElementById('proCnt').textContent = nf0.format(P.filter(function(x){ return x.unidades > 0 || x.venta > 0; }).length);
+
+    var topBs = P.filter(function(x){ return x.venta > 0; }).slice(0, 10);
+    var maxB = topBs.length ? topBs[0].venta : 1;
+    document.getElementById('topBs').innerHTML = topBs.length ? topBs.map(function(x, i){
+      return '<div class="it"><div class="l1"><span class="n"><span class="pos">' + (i+1) + '</span>' + esc(x.nombre) + '</span><span class="v">' + bs(x.venta) + '</span></div>' +
+        '<div class="track"><div class="fill" style="width:' + Math.max(2, x.venta / maxB * 100) + '%"></div></div>' +
+        '<div class="l2"><span>' + esc(x.codigo ? 'Cód. ' + x.codigo : '') + '</span><span>' + cant(x) + ' · ' + (tv ? nf2.format(x.venta / tv * 100) : '0') + '% de la venta</span></div></div>';
+    }).join('') : '<div class="it zero">Sin ventas en el período.</div>';
+
+    // Top por unidades: los pesables (kg) no se mezclan con las unidades.
+    var topUn = P.filter(function(x){ return x.unidades > 0 && !x.pesable; })
+      .slice().sort(function(a, b){ return b.unidades - a.unidades; }).slice(0, 10);
+    var maxU = topUn.length ? topUn[0].unidades : 1;
+    document.getElementById('topUn').innerHTML = topUn.length ? topUn.map(function(x, i){
+      return '<div class="it"><div class="l1"><span class="n"><span class="pos">' + (i+1) + '</span>' + esc(x.nombre) + '</span><span class="v">' + nf3.format(x.unidades) + ' und</span></div>' +
+        '<div class="track"><div class="fill u" style="width:' + Math.max(2, x.unidades / maxU * 100) + '%"></div></div>' +
+        '<div class="l2"><span>' + esc(x.codigo ? 'Cód. ' + x.codigo : '') + '</span><span>Bs ' + bs(x.venta) + '</span></div></div>';
+    }).join('') : '<div class="it zero">Sin ventas en el período.</div>';
+    pintarTabla();
+  }
+
+  function pintarTabla(){
+    if (!datos) return;
+    var q = sinAcento(document.getElementById('q').value.trim());
+    var ord = document.getElementById('orden').value;
+    var L = (datos.productos || []).filter(function(x){
+      return !q || sinAcento(x.nombre).indexOf(q) !== -1 || String(x.codigo).toLowerCase() === q;
+    }).slice().sort(function(a, b){ return b[ord] - a[ord]; });
+    var tv = 0; (datos.productos || []).forEach(function(x){ tv += x.venta; });
+    var html = L.length ? '<table><thead><tr><th>Producto</th><th>Cant.</th><th>Venta Bs</th><th>%</th></tr></thead><tbody>' +
+      L.slice(0, limite).map(function(x){
+        var dev = x.devUnid ? '<small>Devuelto: ' + nf3.format(x.devUnid) + ' · Bs ' + bs(x.devVenta) + '</small>' : '';
+        return '<tr><td class="np">' + esc(x.nombre) + '<small>' + esc(x.codigo ? 'Cód. ' + x.codigo : '') + '</small>' + dev + '</td><td>' + cant(x) + '</td><td>' + bs(x.venta) + '</td><td>' + (tv ? nf2.format(x.venta / tv * 100) : '0') + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<div class="card zero">No hay productos que coincidan.</div>';
+    if (L.length > limite) html += '<button class="mas" onclick="limite+=100;pintarTabla()">Ver más (' + (L.length - limite) + ' restantes)</button>';
+    document.getElementById('tabla').innerHTML = html;
+  }
+
+  /* ---- Inicio ---- */
+  pin = ss('nova_pin') || '';
+  (function(){
+    var p = ss('nova_preset'); if (p) document.getElementById('preset').value = p;
+    var d = ss('nova_desde'), h = ss('nova_hasta');
+    if (d) document.getElementById('fDesde').value = d;
+    if (h) document.getElementById('fHasta').value = h;
+    if (document.getElementById('preset').value === 'rango') {
+      document.getElementById('rangoBox').classList.remove('hide');
+      var hh = hoyCaracas();
+      ['fDesde','fHasta'].forEach(function(id){ var el = document.getElementById(id); el.min = HIST; el.max = hh; });
+    }
+    setTab(ss('nova_tab') || 'ven');
+  })();
   cargar(false);
-  document.addEventListener('visibilitychange', function(){ if (!document.hidden && datos) cargar(false); });
-  timer = setInterval(function(){ if (!document.hidden) cargar(false); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && datos && datos.periodo.incluyeHoy) cargar(false); });
+  timer = setInterval(function(){ if (!document.hidden && datos && datos.periodo.incluyeHoy) cargar(false); }, 5 * 60 * 1000);
 </script>
 </body>
 </html>
