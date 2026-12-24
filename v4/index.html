@@ -112,7 +112,7 @@ nav button i{display:block;font-style:normal;font-size:18px}nav button.on{color:
   </div>
   <div class="fbar" id="fbar">
     <button class="fbtn" onclick="abrir()"><span><small>Período</small><span id="fPer">Hoy</span></span>▾</button>
-    <button class="fbtn" onclick="abrir()"><span><small>Tienda · Caja</small><span id="fTi">Las 3 tiendas</span></span><span class="n hide" id="fN">1</span>▾</button>
+    <button class="fbtn" onclick="abrir()"><span><small>Tienda · Caja</small><span id="fTi">Todas las tiendas</span></span><span class="n hide" id="fN">1</span>▾</button>
   </div>
 </header>
 
@@ -224,7 +224,7 @@ nav button i{display:block;font-style:normal;font-size:18px}nav button.on{color:
 </nav>
 <div class="toast" id="toast"></div>
 
-<script src="core.js?v=4.0.0"></script>
+<script src="core.js?v=4.1.0"></script>
 <script>
 /* ============================================================================
  * Ventas NOVA v4 — frontend (GitHub Pages /v4). Sin librerías externas.
@@ -294,7 +294,7 @@ function pintarHoja() {
   chips('cPer', PERIODOS, B.per, function (v) { B.per = v; pintarHoja(); });
   $('rg').classList.toggle('hide', B.per !== 'rango');
   var tiendas = datos ? datos.tiendas : [];
-  chips('cTi', [['ALL', 'Las 3 tiendas']].concat(tiendas.map(function (t) { return [t, t]; })), B.ti, function (v) { B.ti = v; B.ca = 'ALL'; pintarHoja(); });
+  chips('cTi', [['ALL', 'Todas las tiendas']].concat(tiendas.map(function (t) { return [t, t]; })), B.ti, function (v) { B.ti = v; B.ca = 'ALL'; pintarHoja(); });
   var cajas = datos ? datos.cajas.filter(function (c) { return B.ti === 'ALL' || c.tienda === B.ti; }) : [];
   $('sCa').innerHTML = '<option value="ALL">Todas las cajas</option>' + cajas.map(function (c) { return '<option value="' + c.id + '">' + esc(c.nombre) + '</option>'; }).join('');
   $('sCa').value = String(B.ca);
@@ -372,7 +372,7 @@ function delta(a, b) {   // variación vs comparación, con flecha y signo (no s
 }
 function nombreSel() {
   if (F.ca !== 'ALL') { var c = datos && datos.cajas.filter(function (x) { return x.id === F.ca; })[0]; return c ? c.nombre : 'Caja'; }
-  return F.ti === 'ALL' ? 'Las 3 tiendas' : F.ti;
+  return F.ti === 'ALL' ? 'Todas las tiendas' : F.ti;
 }
 function textoComp() {
   var c = datos.comparacion; if (!c) return '';
@@ -394,7 +394,7 @@ function pintar() {
   $('vacio').classList.toggle('hide', !sinVentas);
 
   // Héroe y KPIs
-  $('hLbl').textContent = 'Venta · ' + (F.ti === 'ALL' && F.ca === 'ALL' ? 'total 3 tiendas' : nombreSel());
+  $('hLbl').textContent = 'Venta · ' + (F.ti === 'ALL' && F.ca === 'ALL' ? 'total tiendas' : nombreSel());
   $('hVen').textContent = 'Bs ' + nf2.format(S.venta);
   var hv = $('hVar');
   if (S.comp && S.comp.venta) {

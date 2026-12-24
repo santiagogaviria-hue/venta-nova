@@ -18,7 +18,7 @@
  */
 
 var CORE_V4 = {
-  VERSION: '4.0.0',
+  VERSION: '4.1.0',
   ESTADOS: ['paid', 'done', 'invoiced'],          // verificado en producción (SPEC)
   TZ: 'America/Caracas',
   OFF_MIN: -240,                                  // Caracas = UTC-4 todo el año
